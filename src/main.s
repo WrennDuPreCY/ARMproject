@@ -3,8 +3,22 @@
 .global main
 .type main, %function
 main:
-    // TODO: replace this branch with your implementation.
-    b not_implemented
+    stp x29, x30, [sp, #-16]!
+
+    adrp x0, demo_array
+    add x0, x0, :lo12:demo_array
+
+    adrp x1, demo_length
+    add x1, x1, :lo12:demo_length
+    ldr x1, [x1]
+
+    adrp x2, demo_results
+    add x2, x2, :lo12:demo_results
+    bl analyze_array
+
+    mov x0, #0
+    ldp x29, x30, [sp], #16
+    ret
 .size main, .-main
 .section .note.GNU-stack,"",@progbits
 
